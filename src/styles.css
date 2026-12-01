@@ -1,0 +1,111 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-pixel: 'Silkscreen', 'Noto Sans Bengali', ui-monospace, monospace;
+  --font-mono: 'JetBrains Mono', 'Noto Sans Bengali', ui-monospace, monospace;
+  --font-sans: 'Plus Jakarta Sans', 'Noto Sans Bengali', ui-sans-serif, system-ui, sans-serif;
+
+  --color-void: #07090f;
+  --color-obsidian: #0b0f17;
+  --color-slab: #131a26;
+  --color-slot: #0e141f;
+  --color-edge: #2e3b52;
+  --color-shade: #05070c;
+  --color-ender: #a855f7;
+  --color-teal: #2dd4bf;
+  --color-teal-deep: #0d9488;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-void);
+  }
+  body {
+    @apply min-h-dvh font-sans text-slate-200 antialiased;
+    background:
+      radial-gradient(1200px 600px at 15% -10%, rgb(168 85 247 / 0.14), transparent 60%),
+      radial-gradient(900px 500px at 110% 10%, rgb(45 212 191 / 0.1), transparent 60%),
+      linear-gradient(rgb(255 255 255 / 0.018) 1px, transparent 1px) 0 0 / 32px 32px,
+      linear-gradient(90deg, rgb(255 255 255 / 0.018) 1px, transparent 1px) 0 0 / 32px 32px,
+      var(--color-void);
+    background-attachment: fixed;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: rgb(45 212 191 / 0.35);
+  }
+}
+
+/* Bevelled obsidian panel */
+@utility panel {
+  background: color-mix(in oklab, var(--color-slab) 92%, transparent);
+  border: 2px solid;
+  border-color: var(--color-edge) var(--color-shade) var(--color-shade) var(--color-edge);
+  box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.8);
+  backdrop-filter: blur(10px);
+}
+/* Inset inventory slot */
+@utility slot {
+  background: var(--color-slot);
+  border: 2px solid;
+  border-color: var(--color-shade) #232e42 #232e42 var(--color-shade);
+}
+@utility btn {
+  @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-md px-3.5 py-2 font-mono text-sm font-medium transition select-none active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50;
+  border: 2px solid;
+}
+@utility btn-primary {
+  @apply btn text-white;
+  background: var(--color-teal-deep);
+  border-color: #2dd4bf #115e59 #115e59 #2dd4bf;
+  &:hover:not(:disabled) { background: #0f766e; }
+}
+@utility btn-ghost {
+  @apply btn text-slate-300 hover:text-white;
+  background: rgb(255 255 255 / 0.04);
+  border-color: rgb(255 255 255 / 0.12) rgb(0 0 0 / 0.4) rgb(0 0 0 / 0.4) rgb(255 255 255 / 0.12);
+  &:hover:not(:disabled) { background: rgb(255 255 255 / 0.09); }
+}
+@utility btn-danger {
+  @apply btn text-red-200;
+  background: rgb(127 29 29 / 0.45);
+  border-color: #f87171 #450a0a #450a0a #f87171;
+  &:hover:not(:disabled) { background: rgb(153 27 27 / 0.6); }
+}
+@utility icon-btn {
+  @apply btn-ghost px-2 py-2;
+}
+@utility field {
+  @apply slot w-full rounded-md px-3 py-2.5 font-mono text-sm text-white placeholder:text-slate-500 focus:border-teal-500/70 focus:outline-none;
+}
+@utility label {
+  @apply mb-1.5 block font-mono text-xs tracking-wide text-slate-400 uppercase;
+}
+@utility chip {
+  @apply inline-flex items-center gap-1 rounded border border-white/10 bg-white/5 px-1.5 py-0.5 font-mono text-[11px] text-slate-300;
+}
+@utility tab {
+  @apply flex shrink-0 cursor-pointer items-center gap-2 border-b-2 border-transparent px-3 py-2.5 font-mono text-[13px] text-slate-400 transition hover:text-white;
+  &[aria-selected='true'] { @apply border-teal-400 text-white; }
+}
+
+/* Syntax highlighting tokens */
+.tok-kw { color: #c084fc; }
+.tok-str { color: #5eead4; }
+.tok-com { color: #64748b; font-style: italic; }
+.tok-num { color: #fbbf24; }
+.tok-link { color: #67e8f9; text-decoration: underline; text-underline-offset: 2px; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-rise { animation: rise 0.2s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
