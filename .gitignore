@@ -1,23 +1,12 @@
 node_modules/
-build/
 dist/
 coverage/
-.DS_Store
-*.log
+*.tsbuildinfo
 .env
 .env.*
 !.env.example
+*.log
+.DS_Store
 
-# AI Studio internal files & caches
-.aistudio
+# AI Studio editor files
 .aistudio/
-assets/.aistudio/
-*.aistudio
-
-# Local runtime data & vaults
-data/
-*.tmp
-*.temp
-vault-storage.json
-
-
